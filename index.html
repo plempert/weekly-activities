@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Week</title>
+<meta name="description" content="Your recurring activities, day by day.">
+<meta name="theme-color" content="#eef2f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10161f" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="My Week">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>My Week</h1>
+    <button class="primary" id="add" type="button">Add activity</button>
+  </header>
+
+  <div id="filters" role="group" aria-label="Filter by day" hidden></div>
+
+  <div id="week"></div>
+
+  <section id="empty" hidden>
+    <h2>No activities yet</h2>
+    <p>Add the things you do every week, like a run club or a class, and see them laid out by day.</p>
+    <button class="primary" id="add-first" type="button">Add your first activity</button>
+  </section>
+
+  <footer>
+    <p>Your activities are saved only on this device.</p>
+    <button class="link" id="export" type="button">Save a backup</button>
+    <button class="link" id="import" type="button">Restore a backup</button>
+    <input id="file" type="file" accept="application/json,.json" hidden>
+  </footer>
+</main>
+
+<dialog id="editor" aria-labelledby="editor-title">
+  <form id="form" novalidate>
+    <h2 id="editor-title">Add activity</h2>
+
+    <label for="title">Title</label>
+    <input id="title" type="text" autocomplete="off" maxlength="80" placeholder="Morning run" aria-describedby="title-error">
+    <p class="error" id="title-error" role="alert"></p>
+
+    <fieldset aria-describedby="day-error">
+      <legend>Repeats every</legend>
+      <div id="days"></div>
+    </fieldset>
+    <p class="error" id="day-error" role="alert"></p>
+
+    <label for="time">Time</label>
+    <input id="time" type="time" aria-describedby="time-error">
+    <p class="error" id="time-error" role="alert"></p>
+
+    <label for="location">Location <span>optional</span></label>
+    <input id="location" type="text" autocomplete="off" maxlength="120">
+
+    <label for="url">Link <span>optional</span></label>
+    <input id="url" type="text" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="strava.com/clubs/…" aria-describedby="url-error">
+    <p class="error" id="url-error" role="alert"></p>
+
+    <div class="actions">
+      <button class="danger" id="delete" type="button">Delete</button>
+      <button class="quiet" id="cancel" type="button">Cancel</button>
+      <button class="primary" id="save" type="submit">Add activity</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" role="status"><span></span><button type="button" hidden>Undo</button></div>
+<script src="app.js"></script>
+</body>
+</html>
